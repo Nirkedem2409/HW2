@@ -1,7 +1,9 @@
 package il.ac.tau.cs.software1.bigram;
 
 import java.io.BufferedReader;
+import java.io.BufferedWriter;
 import java.io.FileReader;
+import java.io.FileWriter;
 import java.io.IOException;
 import java.util.Arrays;
 import java.util.Locale;
@@ -111,19 +113,23 @@ public class BigramModel {
         int[][] matrix = new int[n][n];
         String line;
         while ((line = reader.readLine()) != null) {
-        String temp = line.trim();
-        String[] row = temp.split("\\s+");  
-        for (int i=0; i < row.length - 1; i++) {
-            String A = normalizeWord(row[i]);
-            String B = normalizeWord(row[i+1]);
-            int x = findIndex(vocabulary, A);
-            int y = findIndex(vocabulary, B);
-            if ( x != -1 && y != -1) {
-                matrix[x][y]++;
-            }
+            String temp = line.trim();
+            String[] row = temp.split("\\s+");  
+            for (int i=0; i < row.length - 1; i++) {
+                String A = normalizeWord(row[i]);
+                String B = normalizeWord(row[i+1]);
+                if (A != null && B != null){
+                    int x = findIndex(vocabulary, A);
+                    int y = findIndex(vocabulary, B);
+                    if ( x != -1 && y != -1) {
+                        matrix[x][y]++;
+                    }
+                }
+            
 
+            }
         }
-    }
+        reader.close();
         return matrix;
     }
 
@@ -132,7 +138,30 @@ public class BigramModel {
      * @pre: fileName is a legal file path
      */
     public void saveModel(String fileName) throws IOException { // Question 3
-        // TODO: implement
+        BufferedWriter voc = new BufferedWriter(new FileWriter(fileName + VOC_FILE_SUFFIX));
+        BufferedWriter counts = new BufferedWriter(new FileWriter(fileName + COUNTS_FILE_SUFFIX));
+        int n = mVocabulary.length;
+        voc.write(n + " words");
+        voc.newLine();
+        for (int i=0; i < n; i++ ) {
+            String word = mVocabulary[i];
+            String I = Integer.toString(i);
+            voc.write(I + "," + word);
+            voc.newLine();
+        }
+        voc.close();
+        for (int x = 0; x < n ; x++) {
+            String X = Integer.toString(x);
+            for (int y = 0; y < n ; y++) {
+                if (mBigramCounts[x][y] != 0) {
+                    String Y = Integer.toString(y);
+                    String VAL = Integer.toString(mBigramCounts[x][y]);
+                    counts.write(X + "," + Y + ":" + VAL);
+                    counts.newLine();
+                }
+            }
+        }
+        counts.close();
     }
 
     /*
