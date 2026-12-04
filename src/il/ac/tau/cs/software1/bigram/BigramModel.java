@@ -181,17 +181,18 @@ public class BigramModel {
         }
         voc.close();
         mVocabulary = arr;
-        String[][] matrix = new String[n][n];
+        int[][] matrix = new int[n][n];
         BufferedReader counts = new BufferedReader(new FileReader(fileName + COUNTS_FILE_SUFFIX));
         while ((line = counts.readLine()) != null) {
-            String[] temp = line.split(",");
-            String[] coor = temp[0].split(":");
+            String[] temp = line.split(":");
+            String[] coor = temp[0].split(",");
             int x = Integer.parseInt(coor[0]);
             int y = Integer.parseInt(coor[1]);
-            matrix[x][y] = temp[1] ;
+            int val = Integer.parseInt(temp[1]);
+            matrix[x][y] = val ;
         }
         mBigramCounts = matrix;
-        
+        counts.close();
     }
 
     /*
