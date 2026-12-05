@@ -15,7 +15,7 @@ public class PacmanBonusDot extends PacmanBonus {
 	@Override
 	public float getWeight() {
 		// TODO: implement
-		return 0.f;
+		return 1.0f;
 	}
 
 	@Override
